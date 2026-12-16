@@ -1,0 +1,38 @@
+# ── Estado local de la CLI de Supabase ──────────────────────
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
+
+# ── Secretos y variables de entorno ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Node (CLI de Supabase como devDependency) ───────────────
+node_modules/
+npm-debug.log*
+
+# ── Dumps ───────────────────────────────────────────────────
+dumps/
+*.sql.gz
+
+# ── Editores y sistema ──────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# ── Logs ────────────────────────────────────────────────────
+logs/
+*.log

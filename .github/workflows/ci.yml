@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  db:
+    name: db (pgTAP)
+    runs-on: ubuntu-latest
+    steps:
+      # El repo se clona en una carpeta "supabase/": la CLI busca supabase/config.jsonc
+      # subiendo desde el directorio actual, igual que en el layout local.
+      - uses: actions/checkout@v4
+        with:
+          path: supabase
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: supabase/.nvmrc
+          cache: npm
+          cache-dependency-path: supabase/package-lock.json
+      - run: npm ci
+        working-directory: supabase
+      - run: npx supabase db start
+        working-directory: supabase
+      - run: npx supabase test db
+        working-directory: supabase

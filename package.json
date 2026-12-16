@@ -1,0 +1,13 @@
+{
+  "name": "conetza-supabase",
+  "private": true,
+  "description": "CLI de Supabase fijada como devDependency (usar con npx).",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
+  }
+}

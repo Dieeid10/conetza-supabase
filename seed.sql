@@ -1,0 +1,2 @@
+-- Datos iniciales para desarrollo local; se cargan con `npx supabase db reset`.
+-- El seed de `settings` llega con la T-011.
