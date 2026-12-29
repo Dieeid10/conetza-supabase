@@ -8,10 +8,33 @@ la CLI busca `supabase/config.jsonc` subiendo desde el directorio actual, así q
 configuración desde la carpeta padre. El CI hace lo mismo (`actions/checkout` con `path: supabase`).
 
 ```bash
-npm install                    # instala la CLI de Supabase (devDependency)
-npx supabase start             # base local
-npx supabase db reset          # recrea el esquema y corre seed.sql
-npx supabase test db           # tests pgTAP
+npm install                                  # instala la CLI de Supabase (devDependency)
+npx supabase login                           # una sola vez
+npx supabase link --project-ref <id>         # una sola vez: conecta con el proyecto remoto
+```
+
+## Flujo de una migración
+
+No hace falta Docker: los tests pgTAP corren en el CI de cada PR, sobre una base descartable.
+
+1. Migración en `migrations/` y tests en `tests/`, en un branch → PR.
+2. CI en verde → merge.
+3. Aplicarla al proyecto remoto, siempre desde `main`:
+
+```bash
+git switch main && git pull
+npx supabase db push --remote --dry-run               # muestra qué aplicaría, sin tocar nada
+npx supabase db push --remote                # la aplica y la registra
+```
+
+El esquema no se cambia desde el dashboard, y una migración ya aplicada no se edita: se corrige con una nueva.
+
+### Opcional: base local (necesita Docker)
+
+```bash
+npx supabase db start                        # solo Postgres (1 contenedor)
+npx supabase db reset                        # recrea el esquema y corre seed.sql
+npx supabase test db                         # tests pgTAP
 ```
 
 ---
